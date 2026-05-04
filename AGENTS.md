@@ -163,12 +163,12 @@ creating visits. If you are asked to add a feature that creates visits, create t
 the relevant service as a side effect of the appropriate status transition.
 
 ### The Visit Creation Matrix
-| Trigger | Visit type | Visit status |
-|---|---|---|
-| Walk-in registered | WALKIN | COMPLETED |
-| Walk-in marked LEFT | — | Update existing visit to LEFT |
-| Appointment marked SHOWED_UP | APPOINTMENT | COMPLETED |
-| Appointment cancelled | APPOINTMENT | CANCELLED |
+| Trigger                   | Visit type   | Visit status                  |
+|---------------------------|-------------|-------------------------------|
+| Walk-in registered        | WALKIN      | COMPLETED                     |
+| Walk-in marked LEFT       | —           | Update existing visit to LEFT  |
+| Appointment marked SHOWED_UP | APPOINTMENT | COMPLETED                  |
+| Appointment cancelled     | APPOINTMENT | CANCELLED                     |
 
 When a walk-in is marked LEFT, find the existing visit by `referenceId` and update its status.
 Do not create a second visit record.
@@ -221,11 +221,11 @@ stack traces or internal messages to the client.
 
 All three jobs live in `ClinicScheduler`. Their cron expressions must not be changed:
 
-| Job | Cron | What it does |
-|---|---|---|
-| `sendAppointmentReminders` | `0 0 19 * * *` | Logs tomorrow's reminders, sets `reminder_sent = true` |
-| `cleanupStaleQueueEntries` | `0 30 3 * * *` | Marks yesterday's WAITING tokens as LEFT |
-| `generateMonthlySummaries` | `0 30 3 1 * *` | Computes and saves last month's summary per clinic |
+| Job                      | Cron             | What it does                                         |
+|--------------------------|------------------|------------------------------------------------------|
+| `sendAppointmentReminders`   | `0 0 19 * * *`     | Logs tomorrow's reminders, sets `reminder_sent = true` |
+| `cleanupStaleQueueEntries`   | `0 30 3 * * *`     | Marks yesterday's WAITING tokens as LEFT              |
+| `generateMonthlySummaries`   | `0 30 3 1 * *`     | Computes and saves last month's summary per clinic     |
 
 Jobs must be `@Transactional`. Jobs operate across all clinics — there is no per-clinic
 invocation. If a summary already exists for a clinic/month/year combination, skip it —
